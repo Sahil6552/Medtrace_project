@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedTrace · Document workspace</title>
+<link rel="stylesheet" href="/web/styles.css">
+<link rel="stylesheet" href="/web/studio.css">
+<link rel="icon" type="image/svg+xml" href="/web/mark.svg">
+</head>
+<body>
+<header class="mast">
+ <div class="wide top">
+  <div class="brand"><img src="/web/mark.svg" width="37" height="37" alt=""><span>Med<b>Trace</b></span></div>
+  <nav aria-label="Workspace">
+   <button id="homeTab" class="active"><i data-icon="grid"></i>Overview</button>
+   <button id="reviewTab"><i data-icon="scan"></i>Review</button>
+   <button id="savedTab"><i data-icon="history"></i>History <span id="count">0</span></button>
+   <button id="agendaTab"><i data-icon="calendar"></i>Reminders</button>
+  </nav>
+  <div class="utility"><button id="guide" class="plain"><i data-icon="help"></i>Guide</button>
+   <button id="account" class="secondary"><i data-icon="person"></i><span id="accountName">Sign in</span></button>
+  </div>
+ </div>
+</header>
+<main class="wide">
+ <div id="intro" role="status" class="panel loading">Opening local workspace…</div>
+ <section id="home" hidden>
+  <div class="welcome">
+    <div class="heroText">
+     <div class="eyebrow"><span class="dot"></span> LOCAL WORKSPACE <span class="sep">/</span> <span id="role">GUEST</span></div>
+     <h1>From scan to record.</h1>
+     <p>Read a printed prescription or lab report, check each field against its source and save a reviewed copy.</p>
+     <div class="actionGroup">
+      <button class="primary" id="homeNew"><i data-icon="upload"></i>New scan</button>
+      <button class="secondary" id="quick"><i data-icon="file"></i>Try sample</button>
+     </div>
+    </div>
+    <svg class="art" viewBox="0 0 380 210" aria-hidden="true">
+     <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#bcb6eb"/></pattern></defs>
+     <circle fill="#e2defe" cx="195" cy="105" r="104"/>
+     <rect x="10" y="30" width="356" height="162" fill="url(#dots)"/>
+     <g transform="rotate(11 208 101)"><rect fill="#bab3f3" x="150" y="32" width="132" height="159" rx="13"/></g>
+     <g transform="rotate(-7 187 105)">
+      <rect x="115" y="15" width="140" height="175" rx="12" fill="#fff" stroke="#ccc7f2" stroke-width="1.4"/>
+      <rect x="130" y="32" width="32" height="32" rx="8" fill="#5d48df"/>
+      <path d="M146 40v16m-8-8h16" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <path d="M175 40h55m-55 12h36" stroke="#aba4e9" stroke-width="5" stroke-linecap="round"/>
+      <rect x="130" y="80" width="110" height="40" rx="7" fill="#eaf8f5"/>
+      <path d="M140 100h18l7-7 9 18 10-24 8 13h32" fill="none" stroke="#168972" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M133 136h95m-95 13h75m-75 13h84" stroke="#dedbf8" stroke-width="5" stroke-linecap="round"/>
+     </g>
+     <path d="M84 72V49h23m162 0h23v23m0 65v23h-23m-162 0H84v-23" stroke="#7460de" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <rect x="61" y="105" width="250" height="3" rx="1.5" fill="#836cff"/>
+     <circle cx="264" cy="150" r="23" fill="#14816e" stroke="#f7fffd" stroke-width="4"/>
+     <path d="m254 150 7 7 13-14" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="homeGrid">
+   <section class="panel samples">
+    <div class="bar"><h2><i data-icon="spark"></i>Explore examples</h2><span class="tag">Fictional data</span></div>
+    <div id="sampleList"></div>
+   </section>
+   <section class="panel">
+    <div class="bar"><h2><i data-icon="history"></i>Recent records</h2><button class="link" id="seeAll">View history <i data-icon="right"></i></button></div>
+    <div id="recents"></div>
+   </section>
+  </div>
+  <div class="pipeline"><span id="ocrState"></span><button class="link" id="metrics">Model results <i data-icon="right"></i></button></div>
+ </section>
+ <div class="heading" id="heading" hidden>
+  <div><h1 id="title">Document review</h1><p id="sub"></p></div>
+  <button class="primary" id="new"><i data-icon="upload"></i>New scan</button>
+ </div>
+ <section id="agenda" hidden></section>
+ <section id="review" hidden>
+  <div class="scanTools panel"><span id="scanSummary"></span><div class="actionGroup">
+   <button class="link" id="inspect"><i data-icon="grid"></i>Model output</button>
+   <button class="secondary" id="ask"><i data-icon="search"></i>Ask this scan</button>
+  </div></div>
+  <div class="columns">
+   <section class="panel viewer">
+    <div class="bar"><h2><i data-icon="file"></i>Original document</h2>
+     <div class="seg" id="viewModes"><button id="docTab" class="sel">Preview</button><button id="textTab">Text</button></div>
+    </div>
+    <div class="canvas" id="canvas"><div class="paperHost"><img id="paper" alt="Current document page"></div></div>
+    <div id="source" hidden>
+     <div class="search"><i data-icon="search"></i><input type="search" id="filter" aria-label="Find in document" placeholder="Search this scan, e.g. What tests are listed?"></div>
+     <div id="lines"></div>
+    </div>
+    <div class="tools">
+     <div id="pageTools"><button class="glyph" id="prev" aria-label="Previous page"><i data-icon="left"></i></button><span id="page"></span><button class="glyph" id="next" aria-label="Next page"><i data-icon="right"></i></button></div>
+     <div id="zoom"><button class="glyph" id="less" aria-label="Zoom out"><i data-icon="minus"></i></button><button id="zoomLabel" aria-label="Reset zoom">100%</button><button class="glyph" id="more" aria-label="Zoom in"><i data-icon="plus"></i></button><span class="vline"></span><button class="glyph" id="expand" aria-label="Enlarge document"><i data-icon="expand"></i></button></div>
+     <span id="lineInfo" hidden></span>
+    </div>
+    <div class="fileinfo"><i data-icon="file"></i><span id="filename"></span><span id="filetype" class="tag"></span></div>
+   </section>
+   <section class="panel fields">
+    <div class="bar"><h2><i data-icon="spark"></i>Extracted details</h2><span class="tag" id="progress" aria-live="polite"></span></div>
+    <div class="edit">
+     <div id="warnings" class="note" hidden></div>
+     <div class="metadata"><label>Document date<input id="date" type="date"></label><label>Tests or lab work<input id="tests" maxlength="1000" placeholder="Not listed"></label></div>
+     <div class="sectionTitle"><h3>Medicines <span id="medCount"></span></h3><button class="link" id="add"><i data-icon="plus"></i>Add medicine</button></div>
+     <div id="meds"></div>
+     <div class="sectionTitle"><h3>Lab results <span id="labCount"></span></h3><button class="link" id="addLab"><i data-icon="plus"></i>Add result</button></div>
+     <div id="labs"></div>
+     <div id="empty" hidden class="note">No rows selected. Check the text and add an entry by hand.</div>
+    </div>
+    <div class="actions"><span id="tip"></span><button class="primary" id="save" disabled><i data-icon="save"></i>Save to history</button></div>
+   </section>
+  </div>
+ </section>
+ <section id="history" hidden>
+  <div class="filters panel"><input id="historySearch" type="search" placeholder="Search a name, test or date" aria-label="Search saved records">
+   <select id="kind" aria-label="Record type"><option value="all">All records</option><option value="rows">Prescriptions</option><option value="labs">Lab results</option></select>
+   <button id="compare" class="secondary">Compare two</button>
+  </div>
+  <div id="records"></div>
+ </section>
+ <footer><i data-icon="shield"></i><span id="foot">Learning project · Use fictional records only. Never rely on this tool for medication decisions.</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="modalTop"><h2 id="modalTitle"></h2><button id="close" class="glyph" aria-label="Close"><i data-icon="x"></i></button></div>
+ <div id="contents"></div>
+</dialog>
+<section id="printCopy" hidden></section>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<template id="newTemplate">
+ <div class="note">Use fictional samples only. Your original file is processed locally and is never saved to history.</div>
+ <div id="uploads">
+ <label id="drop"><i data-icon="upload"></i><strong>Drop a file or browse</strong><small>PDF (up to 4 pages), PNG or JPG · 8 MB max</small><input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg" aria-label="Choose a sample file"></label>
+ <small id="ocrNote"></small>
+ <details><summary>Paste document text</summary><textarea id="pasted" rows="5" maxlength="24000" placeholder="One medicine or lab result per line"></textarea><button class="primary" id="extract">Extract details</button></details>
+ </div>
+ <h3 class="exampleTitle">Try an example</h3>
+ <button class="example" id="useSample"><i data-icon="file"></i><span><b>Printed prescription</b><small>Two complete entries and one lab test</small></span><i data-icon="right"></i></button>
+ <button class="example" id="useReview"><i data-icon="alert"></i><span><b>Unclear prescription</b><small>Practice reviewing a missing strength</small></span><i data-icon="right"></i></button>
+ <button class="example" id="useLab"><i data-icon="lab"></i><span><b>Lab report</b><small>Four results with printed intervals</small></span><i data-icon="right"></i></button>
+ <p id="err" role="alert"></p>
+</template>
+<script src="/web/retrieval.js"></script>
+<script src="/web/numbers.js"></script>
+<script src="/web/app.js"></script>
+<script src="/web/studio.js"></script>
+</body>
+</html>

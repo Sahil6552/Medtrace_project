@@ -1,0 +1,13 @@
+*
+!app.py
+!documents.py
+!extraction.py
+!features.py
+!requirements.txt
+!web/
+!examples/
+!models/
+!lab.py
+!tagger.py
+!profiles.py
+!launcher.py

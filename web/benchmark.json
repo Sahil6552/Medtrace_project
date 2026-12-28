@@ -1,0 +1,54 @@
+{
+  "scope": "Synthetic English templates and a development set. No OCR or clinical validation.",
+  "models": {
+    "tokens": {
+      "sha256": "011eed3752afb7cb68eeedcb1ebbbcac2673e09c7c633bcad3446992d3de0c46",
+      "train_size": 600
+    },
+    "lines": {
+      "sha256": "969ad2099f86e875656053918de2ce893f1456950f174a02af7987da54712201",
+      "train_size": 720
+    }
+  },
+  "line_classifier": {
+    "lines": 192,
+    "macro_f1": 1.0,
+    "by_class": {
+      "date": 1.0,
+      "medicine": 1.0,
+      "other": 1.0,
+      "test": 1.0
+    }
+  },
+  "field_tagger": {
+    "unseen_name_lines": 120,
+    "tokens": 1128,
+    "all_tokens_correct_lines": 87,
+    "token_macro_f1": 0.9647
+  },
+  "development_set": {
+    "set": "Fictional text lines only. No OCR or clinical testing.",
+    "lines": 18,
+    "medicine_detection": {
+      "true_positive": 12,
+      "false_positive": 0,
+      "false_negative": 0,
+      "f1": 1.0
+    },
+    "correct_fields": {
+      "name": 12,
+      "strength": 12,
+      "frequency": 11,
+      "duration": 12
+    },
+    "expected_medicine_rows": 12,
+    "errors": [
+      {
+        "line": "Demo Wave 12 mg with breakfast 5 days",
+        "field": "frequency",
+        "expected": "with breakfast",
+        "got": ""
+      }
+    ]
+  }
+}

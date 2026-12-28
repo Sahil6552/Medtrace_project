@@ -1,0 +1,33 @@
+MEDTRACE  |  Windows quick start
+
+1. Extract the whole ZIP into a new folder.
+2. Open that folder. Double-click start_windows.bat.
+3. Leave the terminal open. The first setup downloads Python packages.
+4. The browser should open. Otherwise copy the address printed after
+   "MedTrace is ready at" into your browser.
+5. Click Try sample. Click a Source link. Check both rows as Reviewed.
+   Click Save to history. No account or API key is needed.
+
+Press Ctrl+C in the terminal to stop the server.
+The same launcher can start it again later. It looks for a free port.
+Use fictional samples only. Local history is unencrypted.
+
+PowerShell alternative from the extracted folder
+    .\start_windows.bat
+
+If your terminal shows a Python import error, use the launcher above.
+In VS Code choose .venv\Scripts\python.exe after the first setup.
+If Python is missing or an installation fails, use Python 3.12.
+For a manual setup, see README.md.
+
+Try these next
+    Overview > Lab report > review all four results > Save to history
+    Overview > Follow-up report > review all four results > Save to history
+    History > Compare two
+    History > View details > Review reminder
+    Overview > Model results
+
+On Windows, keep the same browser to access guest history.
+If you used a previous version, MedTrace reuses your existing local workspace.
+It checks MedTrace first, then RxLens, then ScanPlus Pro. Starter stays separate.
+See README.md for details on selecting a database.

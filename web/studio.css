@@ -1,0 +1,150 @@
+/* Workspace and review extensions */
+:root{--muted:#606c82}
+.top nav{gap:17px}
+.utility{gap:18px}
+#account{height:37px;padding-inline:12px}
+#accountName{max-width:115px;overflow:hidden;text-overflow:ellipsis}
+#home{padding-top:32px}
+.welcome{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(112deg,#f0efff 8%,#edeafd 55%,#e8e5ff);border:1px solid #ded9fb;border-radius:21px;padding:36px 5%;position:relative;overflow:hidden}
+.heroText{max-width:530px;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#5045a2;letter-spacing:1.45px;font-weight:700;font-size:11px}
+.eyebrow .sep{color:#918abf}
+.welcome h1{font-size:clamp(31px,3.3vw,46px);letter-spacing:-1.9px;margin:13px 0 10px}
+.welcome p{font-size:15px;line-height:1.65;color:#4c5570;max-width:470px}
+.welcome .actionGroup{gap:12px;margin-top:22px}
+.art{width:38%;max-height:240px;margin-right:1.4%}
+.stats,.homeGrid{display:grid;gap:18px;margin-top:20px}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats button{justify-content:flex-start;text-align:left;padding:20px 22px;gap:15px}
+.stats button:hover{border-color:#c5bcfa}
+.stats b{display:block;font-size:25px;letter-spacing:-.8px;line-height:1.2}
+.stats small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:3px}
+.stats .medIcon{width:43px;height:43px;border-radius:13px}
+.stats .medIcon svg{height:22px;width:22px}
+.stats button:nth-child(2) .medIcon,.teal{color:var(--good);background:#e5f7f0}
+.stats button:nth-child(3) .medIcon,.amber{color:#a05a18;background:#fff2e0}
+.homeGrid{grid-template-columns:1fr 1fr}
+.homeGrid .bar{min-height:58px}
+.tile{width:100%;display:flex;gap:14px;justify-content:flex-start;padding:14px 22px;border-radius:0;white-space:normal;text-align:left;text-wrap:pretty;overflow-wrap:anywhere}
+.tile+.tile{border-top:1px solid #eff0f6}
+.tile:hover{background:#f8f8ff}
+.tile>span:nth-child(2){flex:1;min-width:0}
+.tile small{font-size:12px;display:block;font-weight:400;color:var(--muted);margin-top:3px}
+.tile>i{color:#858eaa}
+.blanks{padding:46px 26px;display:grid;justify-items:center;text-align:center;gap:12px;min-height:244px;align-content:center}
+.blanks p{max-width:290px;color:var(--muted);font-size:13px}
+.blanks .medIcon{width:45px;height:45px}
+.pipeline,.scanTools,.filters{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:12px;color:var(--muted)}
+.pipeline{margin-top:22px;padding-inline:3px}
+.scanTools,.filters{padding:12px 18px}
+.scanTools{margin-bottom:16px}
+.scanTools .actionGroup{gap:18px}
+.scanTools .secondary{height:35px;color:var(--brand);border-color:#d9d3fc}
+#warnings{margin-bottom:18px;color:#865120;background:#fff5e2}
+#labCount{display:inline-block;text-align:center;width:21px;color:#58627b;background:#edf0f6;border-radius:6px;font-size:12px;line-height:21px;margin-left:4px}
+.labGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.medFoot .flag{flex:1;text-align:right}
+.range{padding:9px 11px;margin-top:12px;border-radius:8px;background:#e7f7f1;color:#116c57;font-size:12px}
+.outside{background:#fff4e1;color:#885110}
+#records,#agenda{display:grid;gap:12px}
+.filters select, #contents select{border-radius:8px;padding:9px;background:white;border:1px solid var(--border);min-width:0;max-width:100%}
+.filters select{height:40px}
+.filters .secondary{height:40px}
+#contents form label+label,#contents label select{margin-top:10px}
+#contents label select{display:block;width:100%}
+#contents .error{margin-top:12px;color:#952820}
+#contents .error:empty{display:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.chips button{border:1px solid #d9d3fc;color:#5945c8;background:#f8f7ff;border-radius:20px;padding:5px 10px;font-size:12px}
+.evidence{display:block;padding:14px;width:100%;border:1px solid var(--border);margin-bottom:8px;background:#fafbff;white-space:normal;text-align:left;overflow-wrap:anywhere;font-weight:400}
+.evidence small{display:block;margin-bottom:6px;color:var(--brand);font-weight:700}
+.evidence:hover{border-color:var(--brand)}
+#contents .inspect{padding:14px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow-wrap:anywhere}
+.inspect .pair{padding:8px 0;font-size:13px}
+.inspect .pair:last-child{border:0}
+#contents .inspect p{color:var(--ink)}
+#contents .inspect small{display:block}
+#contents .inspect .flag{margin-top:6px}
+#contents .delta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#contents .delta div{font-size:13px;color:#555e75}
+#contents .delta b{display:block;margin-top:6px;color:var(--ink)}
+#contents .pair b{max-width:55%}
+#contents .pair>span{min-width:0}
+#contents .tag{white-space:normal}
+#contents .pillnote{padding:10px 12px;background:#eef8f5;border-radius:8px;color:#0c6c56}
+#contents .muted{color:var(--muted)}
+#contents .actionGroup button{white-space:normal}
+#contents .entry{display:flex;gap:7px}
+#contents .entry button{margin-top:0}
+#contents #answers{max-height:47vh;overflow:auto}
+#contents small{overflow-wrap:anywhere}
+#contents .sectionTitle{margin:14px 0}
+#contents .sourcetext{white-space:pre-wrap}
+@media(max-width:1040px){
+.top nav{gap:6px}
+.top nav button{font-size:13px}
+.utility{gap:10px}
+.stats button{padding:16px 15px;gap:12px}
+}
+@media(max-width:890px){
+.top{flex-wrap:wrap;height:auto;padding-top:13px}
+.top nav{order:3;width:100%;justify-content:space-between;height:48px;gap:5px;margin-top:6px}
+.welcome{padding:28px}
+.art{width:34%;margin-right:-12px}
+.stats button{display:block}
+.stats .medIcon{width:32px;height:32px;margin-bottom:10px}
+.stats .medIcon svg{width:17px;height:17px}
+.stats small{white-space:normal}
+.homeGrid{grid-template-columns:1fr}
+.blanks{min-height:160px;padding:22px}
+.stats,.homeGrid{gap:12px;margin-top:15px}
+}
+@media(max-width:620px){
+.top nav button{font-size:12px;padding-inline:2px;gap:5px}
+.top nav button i,#count{display:none}
+.art{display:none}
+#home{padding-top:20px}
+.welcome{padding:25px 21px}
+.welcome p{font-size:13px}
+.stats button{padding:12px 9px}
+.stats small{font-size:11px}
+.stats b{font-size:22px}
+.stats{gap:7px}
+.scanTools,.filters,.actions{flex-wrap:wrap;padding:12px;gap:10px}
+.scanTools .actionGroup{width:100%;justify-content:space-between}
+.tile{padding:13px 14px;gap:9px}
+.filters select,.filters button{flex:1}
+.pipeline{align-items:baseline}
+.heading h1{max-width:calc(100% - 107px)}
+.utility .plain i{display:none}
+#accountName{max-width:80px}
+#account{padding-inline:8px}
+.medFoot .flag{flex:auto;text-align:left}
+.labGrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:385px){.welcome .actionGroup{gap:6px}.welcome button{padding:0 10px;font-size:12px}.homeGrid .bar .tag{display:none}.welcome button i{display:none}.top nav button{font-size:11px}}
+#agenda .info button{white-space:normal;text-align:left;overflow-wrap:anywhere}
+#contents .delta>*{min-width:0}
+#contents .delta{margin-bottom:15px}
+#contents .pair+h3{margin-top:18px}
+#contents .pair+p{margin-top:12px}
+#contents #answers p{margin-bottom:8px}
+#contents .chips{flex-wrap:wrap}
+#compare:disabled{opacity:.5}
+#intro{margin-top:24px}
+#printCopy{display:none}
+@media print{
+ body{background:white;color:#172238;font:12pt/1.5 Arial,sans-serif}
+ body>*{display:none!important}
+ body>#printCopy:not([hidden]){display:block!important}
+ #printCopy h1{font-size:24pt;margin:0 0 12pt}
+ #printCopy h2{font-size:15pt;margin:16pt 0 3pt}
+ #printCopy .pair{break-inside:avoid}
+ #printCopy p{font-size:10pt;margin:12pt 0 20pt;color:#455571}
+}
+
+.homeGrid .tile span,.filters input,#agenda .info,.medHead .name{min-width:0}
+#agenda .info button{max-width:100%;white-space:normal}
+#contents .delta{grid-template-columns:repeat(2,minmax(0,1fr))}
+#contents .delta label{min-width:0}
+@media(max-width:385px){.top nav button{padding:2px}.utility{gap:6px}#accountName{max-width:56px}}

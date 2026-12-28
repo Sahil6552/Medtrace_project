@@ -1,0 +1,11 @@
+Cedar Grove
+TRAINING CLINIC
+Prescription
+Date: 2026-12-12
+Patient: Sample User
+Ref: CG-2084
+Medicine   Strength   Frequency   Duration
+Example Alpha    10 mg    Once daily    5 days
+Example Beta    20 mg    Twice daily    7 days
+Tests: Example panel
+Fictional data for software testing only

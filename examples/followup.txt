@@ -1,0 +1,9 @@
+HARBOR STREET  /  SIMULATED RESULTS
+Training document   HS-025
+Date: 2026-12-26
+Test | Result | Unit | Printed interval
+Demo Amber | 7.9 | AU/L | 4.0 - 9.0
+Demo River | 11 | U/L | 6 - 12
+Demo Coral | 3.2 | mg/dL | 3.0 - 7.0
+Demo Frost | 28 | % | 22 - 33
+Invented values for software testing only.

@@ -1,0 +1,8 @@
+Cedar Grove
+Training document
+Date: 2026-12-17
+Patient: Sample User
+Example Alpha | 10 mg | Once daily | 5 days
+Example Beta | unclear | Twice daily | 7 days
+Tests: Sample marker
+Fictional sample only
